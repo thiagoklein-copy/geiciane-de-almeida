@@ -7,7 +7,7 @@ const TESTIMONIALS = [
   {
     name: "Mariana B.",
     quote:
-      "Fiz terapia com a psicóloga Geiciane por um pequeno período e dentro deste tempo me ajudou muito! Graças a ela hoje sou um pouco melhor… me fez ver pontos de vista diferentes, criar coragem para tomar decisões difíceis e ajudar a conhecer e…",
+      "Fiz terapia com a psicóloga Geiciane por um pequeno período e dentro deste tempo me ajudou muito!",
     initial: "M",
   },
   {
@@ -72,7 +72,7 @@ export default function Testimonials() {
 
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {TESTIMONIALS.map((item, i) => (
-            <Reveal key={item.name} delay={0.06 * i}>
+            <Reveal key={item.name} delay={0.06 * i} className="h-full">
               <figure className="h-full flex flex-col rounded-3xl bg-white border border-charcoal/5 p-7 shadow-soft hover:shadow-card transition-shadow">
                 <div className="flex items-center gap-3">
                   <div
