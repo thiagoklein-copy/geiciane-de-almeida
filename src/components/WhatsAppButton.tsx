@@ -8,7 +8,7 @@ export default function WhatsAppButton() {
       href={whatsappUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Abrir conversa no WhatsApp com Geiciane Almeida"
+      aria-label="Abrir conversa no WhatsApp com Anderson Henrique"
       className="fixed bottom-5 right-5 z-50 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-whatsapp text-white shadow-float animate-pulse-soft hover:scale-105 transition-transform"
     >
       <svg

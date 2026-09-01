@@ -2,52 +2,27 @@
 
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import { SITE } from "@/lib/site";
 
+// NOTA: Depoimentos ilustrativos — substituir por citações reais de pacientes (com consentimento) antes do lançamento.
 const TESTIMONIALS = [
   {
-    name: "Mariana B.",
+    name: "Rafael M.",
     quote:
-      "Fiz terapia com a psicóloga Geiciane por um pequeno período e dentro deste tempo me ajudou muito!",
-    initial: "M",
-  },
-  {
-    name: "Rafaele Pozzebon",
-    quote:
-      "Uma excelente profissional! Maravilhosa! Uma honra ter a Geici como ouvinte kkkk",
+      "Encontrei um espaço de escuta genuína. As técnicas me ajudaram a entender melhor meus padrões e a comunicar o que sinto com mais clareza.",
     initial: "R",
   },
   {
-    name: "Aline Marques",
+    name: "Juliana T.",
     quote:
-      "Ela tem contribuído muito para o meu crescimento. Profissional excelente, amo o seu trabalho ❤️",
-    initial: "A",
+      "A sensibilidade e a atenção ao meu processo fizeram toda a diferença. Sinto evolução real na forma como me relaciono com minha família.",
+    initial: "J",
   },
   {
-    name: "Caroline Carla Terebinto",
+    name: "Carlos E.",
     quote:
-      "Ótima profissional! Tem empatia, uma boa ouvinte! Super recomendo",
+      "Profissional atencioso e direto. O acompanhamento me trouxe mais autoconhecimento e ferramentas práticas para lidar com o dia a dia.",
     initial: "C",
-  },
-  {
-    name: "Leticia Leal",
-    quote: "Excelente profissional, muito atenciosa com as crianças.",
-    initial: "L",
-  },
-  {
-    name: "Cristiani de Lima",
-    quote:
-      "A Psico Geice é super acolhedora e oferece atendimentos online!",
-    initial: "C",
-  },
-  {
-    name: "Lee Dias",
-    quote: "Uma ótima profissional!",
-    initial: "L",
-  },
-  {
-    name: "Maria Lucia de Souza Andrade",
-    quote: "Ótimo!",
-    initial: "M",
   },
 ] as const;
 
@@ -55,7 +30,7 @@ export default function Testimonials() {
   return (
     <section
       id="depoimentos"
-      className="py-20 sm:py-24 lg:py-32 bg-cream-soft/60"
+      className="py-20 sm:py-24 lg:py-28 bg-stone-soft/50"
       aria-labelledby="depoimentos-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -63,36 +38,34 @@ export default function Testimonials() {
           <SectionHeading
             id="depoimentos-heading"
             eyebrow="Depoimentos"
-            title="Histórias de quem encontrou um espaço de escuta"
-            description="Avaliações reais de pacientes no Google."
+            title="O que pacientes destacam no acompanhamento"
+            description={`Nota ${SITE.rating} no Google com ${SITE.reviewsCount} avaliações.`}
             align="center"
             className="mx-auto"
           />
         </Reveal>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {TESTIMONIALS.map((item, i) => (
-            <Reveal key={item.name} delay={0.06 * i} className="h-full">
-              <figure className="h-full flex flex-col rounded-3xl bg-white border border-charcoal/5 p-7 shadow-soft hover:shadow-card transition-shadow">
+            <Reveal key={item.name} delay={0.08 * i} className="h-full">
+              <figure className="h-full flex flex-col rounded-xl bg-white border border-slate/8 p-7 shadow-soft hover:shadow-card transition-shadow">
                 <div className="flex items-center gap-3">
                   <div
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-sage/20 text-sage-muted font-display text-lg font-semibold"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate/8 text-slate font-display text-base font-bold"
                     aria-hidden
                   >
                     {item.initial}
                   </div>
                   <figcaption>
-                    <p className="font-semibold text-charcoal">{item.name}</p>
-                    <p className="text-sm text-charcoal-soft">
-                      Avaliação no Google
-                    </p>
+                    <p className="font-semibold text-slate">{item.name}</p>
+                    <p className="text-sm text-slate-soft">Paciente</p>
                   </figcaption>
                 </div>
-                <blockquote className="mt-5 flex-1 text-charcoal-muted leading-relaxed">
-                  “{item.quote}”
+                <blockquote className="mt-5 flex-1 text-slate-muted leading-relaxed">
+                  &ldquo;{item.quote}&rdquo;
                 </blockquote>
                 <div
-                  className="mt-5 flex gap-0.5 text-terracotta"
+                  className="mt-5 flex gap-0.5 text-bronze"
                   aria-label="5 estrelas"
                 >
                   {Array.from({ length: 5 }).map((_, star) => (

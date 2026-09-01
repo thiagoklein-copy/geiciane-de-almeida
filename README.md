@@ -1,6 +1,6 @@
-# Geiciane Almeida | Psicóloga
+# Anderson Henrique | Psicólogo Clínico
 
-Site institucional one-page para Geiciane de Almeida — Psicóloga (CRP 07/36244), em Novo Hamburgo/RS.
+Site institucional one-page para Anderson Henrique — Psicólogo Clínico (CRP 07/44175), em Canoas/RS.
 
 ## Stack
 
@@ -35,10 +35,6 @@ Substitua os placeholders em:
 
 Atualize os `src` em `Hero.tsx` e `About.tsx` se usar `.jpg`/`.webp`.
 
-## Ajustar preços
-
-Os valores em `Services.tsx` estão marcados como **valor de referência — ajustar**.
-
 ## Depoimentos
 
-Os textos em `Testimonials.tsx` são placeholders originais. Substitua por depoimentos reais com consentimento antes do lançamento.
+Os textos em `Testimonials.tsx` são ilustrativos. Substitua por depoimentos reais com consentimento antes do lançamento.

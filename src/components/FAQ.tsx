@@ -9,7 +9,7 @@ const FAQ_ITEMS = [
   {
     question: "Como funciona a primeira sessão?",
     answer:
-      "A primeira sessão é um momento de acolhimento. Conversamos sobre o que te trouxe até aqui, alinhamos expectativas e avaliamos juntos a frequência e a modalidade (presencial em Novo Hamburgo ou online) que fazem mais sentido para o seu momento.",
+      "A primeira sessão é um momento de acolhimento. Conversamos sobre o que te trouxe até aqui, alinhamos expectativas e avaliamos juntos a frequência dos atendimentos. É um espaço para você conhecer minha forma de trabalhar e sentir se o vínculo terapêutico faz sentido para o seu momento.",
   },
   {
     question: "O atendimento é sigiloso?",
@@ -17,14 +17,14 @@ const FAQ_ITEMS = [
       "Sim. O sigilo profissional é um princípio ético da psicologia e está presente em todo o processo terapêutico. Tudo o que é compartilhado nas sessões permanece em confidencialidade, conforme o Código de Ética Profissional do Psicólogo.",
   },
   {
-    question: "Vocês atendem crianças?",
+    question: "Você atende crianças e adolescentes?",
     answer:
-      "Sim. Atendo crianças, adolescentes, adultos e idosos. No trabalho com crianças e adolescentes, a escuta é adaptada à faixa etária — com espaço para o lúdico e, quando necessário, diálogo cuidadoso com os responsáveis.",
+      "Sim. Atendo crianças, adolescentes e adultos. No trabalho com crianças e adolescentes, a escuta é adaptada à faixa etária, com técnicas apropriadas para cada fase do desenvolvimento. Também tenho experiência com TEA e TDAH no acompanhamento clínico.",
   },
   {
-    question: "Como funciona o atendimento online?",
+    question: "O espaço é seguro para pessoas LGBTQIA+?",
     answer:
-      "O atendimento online ocorre por videochamada, com a mesma qualidade de cuidado do presencial. Basta um ambiente reservado, conexão estável e um dispositivo com câmera. É uma opção prática para quem está em outra cidade ou prefere a comodidade de casa.",
+      "Sim, absolutamente. Este é um espaço terapêutico livre de julgamentos, onde você pode ser quem é com respeito e acolhimento. Como psicólogo gay, valorizo a representatividade no cuidado e entendo as particularidades vividas pela comunidade LGBTQIA+. Meu compromisso é oferecer um atendimento ético, científico e verdadeiramente inclusivo.",
   },
 ] as const;
 
@@ -34,7 +34,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="py-20 sm:py-24 lg:py-32"
+      className="py-20 sm:py-24 lg:py-28"
       aria-labelledby="faq-heading"
     >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -48,7 +48,7 @@ export default function FAQ() {
           />
         </Reveal>
 
-        <div className="mt-12 divide-y divide-charcoal/10 rounded-3xl bg-white border border-charcoal/5 shadow-soft overflow-hidden">
+        <div className="mt-12 divide-y divide-slate/10 rounded-xl bg-white border border-slate/8 shadow-soft overflow-hidden">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
@@ -66,13 +66,13 @@ export default function FAQ() {
                       onClick={() =>
                         setOpenIndex(isOpen ? null : index)
                       }
-                      className="flex w-full items-center justify-between gap-4 px-6 sm:px-8 py-5 text-left hover:bg-cream-soft/50 transition-colors"
+                      className="flex w-full items-center justify-between gap-4 px-6 sm:px-8 py-5 text-left hover:bg-stone-soft/60 transition-colors"
                     >
-                      <span className="font-display text-lg sm:text-xl font-semibold text-charcoal">
+                      <span className="font-display text-lg sm:text-xl font-bold text-slate tracking-[-0.02em]">
                         {item.question}
                       </span>
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-soft text-terracotta transition-transform ${
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-soft text-bronze transition-transform ${
                           isOpen ? "rotate-45" : ""
                         }`}
                         aria-hidden
@@ -100,7 +100,7 @@ export default function FAQ() {
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="px-6 sm:px-8 pb-6 text-charcoal-muted leading-relaxed">
+                        <p className="px-6 sm:px-8 pb-6 text-slate-muted leading-relaxed">
                           {item.answer}
                         </p>
                       </motion.div>

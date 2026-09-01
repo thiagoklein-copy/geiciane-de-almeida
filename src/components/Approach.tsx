@@ -13,9 +13,8 @@ const SERVICES = [
     id: "individual",
     title: "Psicoterapia Individual (Adultos)",
     description:
-      "Sessão semanal de 50 minutos, com escuta psicanalítica e cuidado contínuo ao seu processo.",
+      "Sessão semanal com base em TCC e Terapia do Esquema, focada nas suas demandas e objetivos terapêuticos.",
     price: "a partir de R$150/sessão",
-    priceNote: "valor de referência — ajustar",
     message: SERVICE_WHATSAPP_MESSAGES.individual,
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden>
@@ -30,11 +29,10 @@ const SERVICES = [
   },
   {
     id: "infantil",
-    title: "Psicoterapia Infantil e Adolescente",
+    title: "Atendimento a Crianças e Adolescentes",
     description:
-      "Acompanhamento com escuta lúdica e sensível às necessidades de cada fase do desenvolvimento.",
+      "Acompanhamento clínico adaptado à fase de desenvolvimento, com escuta sensível e técnicas apropriadas para cada idade.",
     price: "a partir de R$150/sessão",
-    priceNote: "valor de referência — ajustar",
     message: SERVICE_WHATSAPP_MESSAGES.infantil,
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden>
@@ -49,29 +47,20 @@ const SERVICES = [
     ),
   },
   {
-    id: "online",
-    title: "Atendimento Online",
+    id: "avaliacao",
+    title: "Avaliação Psicológica",
     description:
-      "Mesma qualidade de cuidado, com a praticidade de estar onde você estiver — em qualquer lugar do Brasil.",
-    price: "a partir de R$140/sessão",
-    priceNote: "valor de referência — ajustar",
-    message: SERVICE_WHATSAPP_MESSAGES.online,
+      "Processo estruturado de avaliação e devolutiva, com instrumentos validados e relatório clínico.",
+    price: "consulte disponibilidade",
+    message: SERVICE_WHATSAPP_MESSAGES.avaliacao,
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden>
-        <rect
-          x="3"
-          y="5"
-          width="18"
-          height="12"
-          rx="2"
-          stroke="currentColor"
-          strokeWidth="1.7"
-        />
         <path
-          d="M8 21h8M12 17v4"
+          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
           stroke="currentColor"
           strokeWidth="1.7"
           strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
     ),
@@ -80,9 +69,8 @@ const SERVICES = [
     id: "primeira",
     title: "Primeira Consulta / Acolhimento Inicial",
     description:
-      "Conversa inicial para entender sua demanda, alinhar expectativas e sentir se o vínculo faz sentido.",
+      "Conversa inicial para entender sua demanda, alinhar expectativas e definir os próximos passos.",
     price: "consulte disponibilidade",
-    priceNote: "valor de referência — ajustar",
     message: SERVICE_WHATSAPP_MESSAGES.primeira,
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden>
@@ -98,52 +86,49 @@ const SERVICES = [
   },
 ] as const;
 
-export default function Services() {
+export default function Approach() {
   return (
     <section
-      id="servicos"
-      className="py-20 sm:py-24 lg:py-32 bg-cream-soft/60"
-      aria-labelledby="servicos-heading"
+      id="abordagem"
+      className="py-20 sm:py-24 lg:py-28 bg-stone-soft/50"
+      aria-labelledby="abordagem-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            id="servicos-heading"
-            eyebrow="Serviços"
-            title="Cuidado clínico para cada momento da vida"
-            description="Atendimento presencial em Novo Hamburgo e online, com abordagem psicanalítica e acolhimento em cada sessão."
+            id="abordagem-heading"
+            eyebrow="Abordagem"
+            title="Cuidado clínico com base científica"
+            description="Terapia Cognitivo-Comportamental e Terapia do Esquema aplicadas ao seu momento e às suas necessidades."
           />
         </Reveal>
 
-        <div className="mt-12 grid sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
+        <div className="mt-12 grid sm:grid-cols-2 gap-5 lg:gap-6">
           {SERVICES.map((service, i) => (
             <Reveal key={service.id} delay={0.08 * i}>
               <motion.article
-                whileHover={{ y: -4 }}
+                whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="h-full flex flex-col rounded-3xl bg-white border border-charcoal/5 p-6 sm:p-7 shadow-soft hover:shadow-card"
+                className="h-full flex flex-col rounded-xl bg-white border border-slate/8 p-6 sm:p-7 shadow-soft hover:shadow-card"
               >
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sage/15 text-sage-muted">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-slate/8 text-slate">
                   {service.icon}
                 </div>
-                <h3 className="mt-5 font-display text-xl font-semibold text-charcoal leading-snug">
+                <h3 className="mt-5 font-display text-xl font-bold text-slate leading-snug tracking-[-0.02em]">
                   {service.title}
                 </h3>
-                <p className="mt-3 text-sm text-charcoal-muted leading-relaxed flex-1">
+                <p className="mt-3 text-sm text-slate-muted leading-relaxed flex-1">
                   {service.description}
                 </p>
-                <div className="mt-5 pt-5 border-t border-charcoal/8">
-                  <p className="text-base font-semibold text-terracotta">
+                <div className="mt-5 pt-5 border-t border-slate/8">
+                  <p className="text-base font-semibold text-bronze">
                     {service.price}
-                  </p>
-                  <p className="text-xs text-charcoal-soft mt-1 italic">
-                    {service.priceNote}
                   </p>
                   <a
                     href={whatsappUrl(service.message)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal hover:text-terracotta transition-colors"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate hover:text-bronze transition-colors"
                   >
                     Agendar
                     <span aria-hidden>→</span>
@@ -153,6 +138,12 @@ export default function Services() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.15}>
+          <p className="mt-10 text-center text-sm sm:text-base text-slate-muted max-w-2xl mx-auto leading-relaxed px-4 py-4 rounded-xl bg-bronze/8 border border-bronze/15">
+            Espaço terapêutico seguro e respeitoso para a comunidade LGBTQIA+.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

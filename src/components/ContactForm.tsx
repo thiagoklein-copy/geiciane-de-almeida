@@ -8,8 +8,9 @@ import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
 
 const MOTIVOS = [
   "Ansiedade",
+  "Relacionamentos e vínculos",
   "Autoconhecimento",
-  "Terapia Infantil",
+  "Acompanhamento infantil/adolescente",
   "Outro",
 ] as const;
 
@@ -26,7 +27,7 @@ export default function ContactForm() {
   }
 
   const composedMessage = [
-    `Olá, Geiciane! Meu nome é ${nome || "[nome]"}.`,
+    `Olá, Anderson! Meu nome é ${nome || "[nome]"}.`,
     `Telefone: ${telefone || "[telefone]"}.`,
     `Motivo: ${motivo}.`,
     mensagem ? `Mensagem: ${mensagem}` : "",
@@ -37,7 +38,7 @@ export default function ContactForm() {
   return (
     <section
       id="contato"
-      className="py-20 sm:py-24 lg:py-32 bg-cream-soft/60"
+      className="py-20 sm:py-24 lg:py-28 bg-stone-soft/50"
       aria-labelledby="contato-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -47,53 +48,62 @@ export default function ContactForm() {
               id="contato-heading"
               eyebrow="Contato"
               title="Vamos conversar sobre o que você precisa"
-              description="Preencha o formulário ou fale diretamente pelo WhatsApp. Respondo com acolhimento e no seu tempo."
+              description="Preencha o formulário ou fale diretamente pelo WhatsApp."
             />
 
-            <ul className="mt-10 space-y-5 text-charcoal-muted">
+            <ul className="mt-10 space-y-5 text-slate-muted">
               <li className="flex gap-3">
-                <span className="mt-1 text-terracotta" aria-hidden>
+                <span className="mt-1 text-bronze" aria-hidden>
                   <PinIcon />
                 </span>
                 <div>
-                  <p className="font-semibold text-charcoal">Endereço</p>
+                  <p className="font-semibold text-slate">Endereço</p>
                   <a
                     href={SITE.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-terracotta transition-colors leading-relaxed"
+                    className="hover:text-bronze transition-colors leading-relaxed"
                   >
                     {SITE.address}
                   </a>
                 </div>
               </li>
               <li className="flex gap-3">
-                <span className="mt-1 text-terracotta" aria-hidden>
+                <span className="mt-1 text-bronze" aria-hidden>
                   <PhoneIcon />
                 </span>
                 <div>
-                  <p className="font-semibold text-charcoal">WhatsApp</p>
+                  <p className="font-semibold text-slate">WhatsApp</p>
                   <a
                     href={whatsappUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-terracotta transition-colors"
+                    className="hover:text-bronze transition-colors"
                   >
                     {WHATSAPP_DISPLAY}
                   </a>
                 </div>
               </li>
               <li className="flex gap-3">
-                <span className="mt-1 text-terracotta" aria-hidden>
+                <span className="mt-1 text-bronze" aria-hidden>
+                  <ClockIcon />
+                </span>
+                <div>
+                  <p className="font-semibold text-slate">Horário</p>
+                  <p className="leading-relaxed">{SITE.hours}</p>
+                </div>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1 text-bronze" aria-hidden>
                   <InstagramIcon />
                 </span>
                 <div>
-                  <p className="font-semibold text-charcoal">Instagram</p>
+                  <p className="font-semibold text-slate">Instagram</p>
                   <a
                     href={SITE.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-terracotta transition-colors"
+                    className="hover:text-bronze transition-colors"
                   >
                     {SITE.instagram}
                   </a>
@@ -105,13 +115,13 @@ export default function ContactForm() {
           <Reveal delay={0.1}>
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl bg-white border border-charcoal/5 p-6 sm:p-8 shadow-card space-y-5"
+              className="rounded-xl bg-white border border-slate/8 p-6 sm:p-8 shadow-card space-y-5"
               noValidate={false}
             >
               <div>
                 <label
                   htmlFor="nome"
-                  className="block text-sm font-semibold text-charcoal mb-2"
+                  className="block text-sm font-semibold text-slate mb-2"
                 >
                   Nome
                 </label>
@@ -123,7 +133,7 @@ export default function ContactForm() {
                   autoComplete="name"
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
-                  className="w-full rounded-2xl border border-charcoal/15 bg-cream/50 px-4 py-3 text-charcoal outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition"
+                  className="w-full rounded-lg border border-slate/15 bg-stone/50 px-4 py-3 text-slate outline-none focus:border-bronze focus:ring-2 focus:ring-bronze/20 transition"
                   placeholder="Seu nome completo"
                 />
               </div>
@@ -131,7 +141,7 @@ export default function ContactForm() {
               <div>
                 <label
                   htmlFor="telefone"
-                  className="block text-sm font-semibold text-charcoal mb-2"
+                  className="block text-sm font-semibold text-slate mb-2"
                 >
                   Telefone / WhatsApp
                 </label>
@@ -143,7 +153,7 @@ export default function ContactForm() {
                   autoComplete="tel"
                   value={telefone}
                   onChange={(e) => setTelefone(e.target.value)}
-                  className="w-full rounded-2xl border border-charcoal/15 bg-cream/50 px-4 py-3 text-charcoal outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition"
+                  className="w-full rounded-lg border border-slate/15 bg-stone/50 px-4 py-3 text-slate outline-none focus:border-bronze focus:ring-2 focus:ring-bronze/20 transition"
                   placeholder="(51) 99999-9999"
                 />
               </div>
@@ -151,7 +161,7 @@ export default function ContactForm() {
               <div>
                 <label
                   htmlFor="motivo"
-                  className="block text-sm font-semibold text-charcoal mb-2"
+                  className="block text-sm font-semibold text-slate mb-2"
                 >
                   O que te motiva a buscar terapia?
                 </label>
@@ -161,7 +171,7 @@ export default function ContactForm() {
                   required
                   value={motivo}
                   onChange={(e) => setMotivo(e.target.value)}
-                  className="w-full rounded-2xl border border-charcoal/15 bg-cream/50 px-4 py-3 text-charcoal outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition"
+                  className="w-full rounded-lg border border-slate/15 bg-stone/50 px-4 py-3 text-slate outline-none focus:border-bronze focus:ring-2 focus:ring-bronze/20 transition"
                 >
                   {MOTIVOS.map((option) => (
                     <option key={option} value={option}>
@@ -174,7 +184,7 @@ export default function ContactForm() {
               <div>
                 <label
                   htmlFor="mensagem"
-                  className="block text-sm font-semibold text-charcoal mb-2"
+                  className="block text-sm font-semibold text-slate mb-2"
                 >
                   Mensagem
                 </label>
@@ -184,14 +194,14 @@ export default function ContactForm() {
                   rows={4}
                   value={mensagem}
                   onChange={(e) => setMensagem(e.target.value)}
-                  className="w-full rounded-2xl border border-charcoal/15 bg-cream/50 px-4 py-3 text-charcoal outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition resize-y min-h-[120px]"
+                  className="w-full rounded-lg border border-slate/15 bg-stone/50 px-4 py-3 text-slate outline-none focus:border-bronze focus:ring-2 focus:ring-bronze/20 transition resize-y min-h-[120px]"
                   placeholder="Conte um pouco do que você gostaria de trabalhar..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full rounded-full bg-terracotta px-6 py-3.5 text-base font-semibold text-white hover:bg-terracotta-dark transition-colors shadow-soft"
+                className="w-full rounded-lg bg-bronze px-6 py-3.5 text-base font-semibold text-white hover:bg-bronze-dark transition-colors shadow-soft"
               >
                 Enviar mensagem
               </button>
@@ -199,10 +209,10 @@ export default function ContactForm() {
               {submitted ? (
                 <div
                   role="status"
-                  className="rounded-2xl bg-sage/15 border border-sage/30 px-4 py-4 text-sm text-charcoal-muted"
+                  className="rounded-lg bg-bronze/10 border border-bronze/20 px-4 py-4 text-sm text-slate-muted"
                 >
-                  <p className="font-semibold text-charcoal">
-                    Obrigada pelo interesse!
+                  <p className="font-semibold text-slate">
+                    Obrigado pelo interesse!
                   </p>
                   <p className="mt-1">
                     Em um site em produção, este formulário enviaria sua
@@ -213,19 +223,19 @@ export default function ContactForm() {
                     href={whatsappUrl(composedMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex font-semibold text-terracotta hover:text-terracotta-dark"
+                    className="mt-3 inline-flex font-semibold text-bronze hover:text-bronze-dark"
                   >
                     ou prefere falar direto?
                   </a>
                 </div>
               ) : (
-                <p className="text-center text-sm text-charcoal-soft">
+                <p className="text-center text-sm text-slate-soft">
                   ou{" "}
                   <a
                     href={whatsappUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-terracotta hover:text-terracotta-dark"
+                    className="font-semibold text-bronze hover:text-bronze-dark"
                   >
                     prefere falar direto?
                   </a>
@@ -260,6 +270,20 @@ function PhoneIcon() {
         stroke="currentColor"
         strokeWidth="1.7"
         strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
+      <path
+        d="M12 7v5l3 2"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
       />
     </svg>
   );

@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #faf6f1;
-  --foreground: #2b2622;
+  --background: #f4f2ef;
+  --foreground: #1f2937;
 }
 
 html {
@@ -20,15 +20,16 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  background-image:
-    radial-gradient(ellipse at top left, rgba(193, 122, 86, 0.06), transparent 45%),
-    radial-gradient(ellipse at bottom right, rgba(138, 154, 126, 0.07), transparent 40%);
-  background-attachment: fixed;
 }
 
 ::selection {
-  background: rgba(193, 122, 86, 0.25);
-  color: #2b2622;
+  background: rgba(184, 135, 79, 0.25);
+  color: #1f2937;
+}
+
+*:focus-visible {
+  outline: 2px solid #b8874f;
+  outline-offset: 2px;
 }
 
 @layer utilities {

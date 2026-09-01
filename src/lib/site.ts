@@ -1,28 +1,29 @@
 export const SITE = {
-  brand: "Geiciane Almeida | Psicóloga",
-  name: "Geiciane de Almeida",
-  shortName: "Geiciane Almeida",
-  crp: "CRP 07/36244",
+  brand: "Anderson Henrique | Psicólogo Clínico",
+  name: "Anderson Henrique",
+  shortName: "Anderson Henrique",
+  crp: "CRP 07/44175",
   title:
-    "Geiciane Almeida | Psicóloga em Novo Hamburgo — CRP 07/36244",
+    "Anderson Henrique | Psicólogo Clínico em Canoas — CRP 07/44175",
   description:
-    "Psicóloga formada pela Universidade Feevale, com experiência no Hospital de Sapiranga e atendimento clínico a pacientes de todas as idades. Psicoterapia presencial em Novo Hamburgo e online.",
-  phone: "(51) 99193-1030",
-  instagram: "@geicianealmeidapsi",
-  instagramUrl: "https://instagram.com/geicianealmeidapsi",
+    "Atendimento psicológico para crianças, adolescentes e adultos, com base científica em Terapia Cognitivo-Comportamental e Terapia do Esquema. Um espaço seguro para trabalhar comunicação, vínculos e limites.",
+  phone: "(51) 99281-1269",
+  instagram: "@psi.andersonhenrique",
+  instagramUrl: "https://instagram.com/psi.andersonhenrique",
   address:
-    "IntegralSER - Coworking de Saúde e Bem Estar, R. Bento Gonçalves, 2310 - Sl 55, Centro, Novo Hamburgo - RS",
-  addressShort: "R. Bento Gonçalves, 2310 - Sl 55, Centro, Novo Hamburgo - RS",
+    "R. Siqueira Campos, 301 - Centro, Canoas - RS, 92010-230",
+  addressShort: "R. Siqueira Campos, 301 - Centro, Canoas - RS",
+  hours: "Segunda a sexta, 8h às 19h (fechado sábado e domingo)",
   rating: "5,0",
-  reviewsCount: 11,
+  reviewsCount: 46,
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=IntegralSER+R.+Bento+Gon%C3%A7alves+2310+Novo+Hamburgo",
+    "https://www.google.com/maps/search/?api=1&query=R.+Siqueira+Campos+301+Canoas+RS",
 } as const;
 
 export const NAV_LINKS = [
   { href: "#inicio", label: "Início" },
   { href: "#sobre", label: "Sobre" },
-  { href: "#servicos", label: "Serviços" },
+  { href: "#abordagem", label: "Abordagem" },
   { href: "#depoimentos", label: "Depoimentos" },
   { href: "#contato", label: "Contato" },
 ] as const;
